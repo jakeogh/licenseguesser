@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import os
 import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -13,11 +14,13 @@ import click
 from asserttool import ic
 from clicktool import click_add_options
 from clicktool import click_global_options
-from clicktool import tvicgvd
+from clicktool import tvic
 from getdents import files_pathlib
-from globalverbose import gvd
 from Levenshtein import StringMatcher
-from unmp import unmp
+
+
+def _stdin_paths() -> list[bytes]:
+    return [line for line in sys.stdin.buffer.read().split(b"\n") if line]
 
 
 def find_closest_string_distance(
@@ -27,10 +30,10 @@ def find_closest_string_distance(
 ):
     distances_to_paths = defaultdict(list)
     distance = -1
-    #ic(len(string_dict))
+    # ic(len(string_dict))
     for path_key, string in string_dict.items():
         dist = StringMatcher.distance(in_string, string)
-        #ic(dist, path_key)
+        # ic(dist, path_key)
         distances_to_paths[dist].append(path_key)
         if distance < 0:
             distance = dist
@@ -40,21 +43,6 @@ def find_closest_string_distance(
                 distance = dist
                 winning_key = path_key
 
-    #if verbose:
-    #    for path_distance in distances_to_paths.keys():
-    #        ic(path_distance)
-    #        for path in distances_to_paths[path_distance]:
-    #            ic(path)
-
-    #    print("\n", file=sys.stderr)
-    #    eprint("\n", in_string)
-    #    ic(winning_key)
-    #    eprint("\n", string_dict[winning_key])
-    #    ic(distance, winning_key)
-    #    winning_distances = sorted(distances_to_paths.keys())[:10]
-    #    for distance in winning_distances:
-    #        ic(distance, distances_to_paths[distance])
-
     return winning_key
 
 
@@ -63,9 +51,9 @@ def linearize_text(text):
     if "copyright" in text[0].lower():
         text = text[1:]
     text = " ".join(text)
-    #ic(len(text))
+    # ic(len(text))
     text = re.sub(r"[\W]+", " ", text).strip().lower()
-    #ic(len(text))
+    # ic(len(text))
     return text
 
 
@@ -86,7 +74,7 @@ def build_license_list(path="/var/db/repos/gentoo/licenses"):
     license_list = []
 
     for license_path in files_pathlib(path):
-        #ic(license_path)
+        # ic(license_path)
         license_list.append(license_path.name)
 
     return sorted(license_list)
@@ -121,12 +109,11 @@ def cli(
     list_licenses: bool,
     verbose: bool = False,
 ):
-    tty, verbose = tvicgvd(
+    tty, verbose = tvic(
         ctx=ctx,
         verbose=verbose,
         verbose_inf=verbose_inf,
         ic=ic,
-        gvd=gvd,
     )
 
     license_corpus = Path("/var/db/repos/gentoo/licenses")
@@ -146,11 +133,11 @@ def cli(
     if license_files:
         iterator = license_files
     else:
-        iterator = unmp(valid_types=[bytes])
+        iterator = _stdin_paths()
 
     for index, path in enumerate(iterator):
         _path = Path(os.fsdecode(path)).expanduser()
-        #ic(index, _path)
+        # ic(index, _path)
 
         with open(_path, "r", encoding="utf8") as fh:
             path_data = fh.read()

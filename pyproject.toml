@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "licenseguesser"
+version = "1!0.0.1788145012"
+description = "Short explination of what it does _here_"
+authors = [
+    { name = "Justin Keogh", email = "github.com@v6y.net" },
+]
+dependencies = [
+    "click",
+    "Levenshtein",
+    "asserttool @ git+https://github.com/jakeogh/asserttool@4bd23a06c2161e488415acde89c29537e6720cc1",
+    "clicktool @ git+https://github.com/jakeogh/clicktool@4bc98af7590652693aef664af7485acde40688c2",
+    "getdents @ git+https://github.com/jakeogh/python-getdents@c6e9db57f8001e7b9742df4cea05857d56478f7d",
+]
+license = "ISC"
+requires-python = ">=3.12"
+
+[project.urls]
+Homepage = "https://github.com/jakeogh/licenseguesser"
+
+[project.scripts]
+licenseguesser = "licenseguesser.licenseguesser:cli"
+
+[tool.setuptools]
+include-package-data = true
+zip-safe = false
+packages = ["licenseguesser"]
+
+[tool.setuptools.package-data]
+licenseguesser = [
+    "py.typed",
+]
