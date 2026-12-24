@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "licenseguesser"
-version = "1!0.0.1798138377"
+version = "1!0.0.1798138420"
 description = "Short explination of what it does _here_"
 authors = [
     { name = "Justin Keogh", email = "github.com@v6y.net" },
@@ -13,7 +13,7 @@ dependencies = [
     "click",
     "Levenshtein",
     "asserttool @ git+https://github.com/jakeogh/asserttool@c1ff858e2c8d3de959747650934f48bfbe98777d",
-    "clicktool @ git+https://github.com/jakeogh/clicktool@29ffc669e3c2404ac5ad15315ddcb7735c1a8dad",
+    "clicktool @ git+https://github.com/jakeogh/clicktool@654c8b182bb8abe07e62c80531b562d5a742fdaf",
     "getdents @ git+https://github.com/jakeogh/python-getdents@19371f830786f62950f34a3286fb7c81f8085868",
 ]
 license = "ISC"
